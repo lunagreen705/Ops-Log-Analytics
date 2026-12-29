@@ -58,4 +58,14 @@ SELECT source,accepted,rejected FROM batches;
 ```bash
 python -m unittest discover -s tests -v
 ```
-包含嚴格解析／時區、去重、錯誤列、SQL 篩選及 HTTP 啟動入口（真 localhost、CSV／JSON／HTML）的整合測試。GitHub Actions 已提供設定檔；尚未以遠端 CI 執行。
+包含嚴格解析／時區、去重、錯誤列、SQL 篩選及 HTTP 啟動入口（真 localhost、CSV／JSON／HTML）的整合測試。本機實測 4 項單元／HTTP 整合測試全部通過；另以 Playwright 真實 Chromium 確認手機寬度、狀態碼篩選、CSV 下載、Request ID 追蹤及零外部請求。
+
+瀏覽器回歸（選用，不是執行依賴）：
+
+```bash
+python -m pip install playwright
+python -m playwright install chromium
+python tests/browser_smoke.py
+```
+
+GitHub Actions 設定 Windows/Linux 核心測試及 Chromium 瀏覽器檢查；遠端結果以 Actions 為準。
